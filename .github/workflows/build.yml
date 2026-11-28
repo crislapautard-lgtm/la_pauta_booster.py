@@ -12,7 +12,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyinstaller
-      - run: pyinstaller --onefile --windowed --uac-admin --name LA_PAUTA_BOOSTER la_pauta_booster.py
+      - run: |
+          Get-ChildItem -Recurse | Select-Object -ExpandProperty FullName
+          $f = Get-ChildItem -Recurse -Filter *.py | Where-Object { $_.Name -like "*pauta*booster*" } | Select-Object -First 1
+          pyinstaller --onefile --windowed --uac-admin --name LA_PAUTA_BOOSTER $f.FullName
       - run: choco install innosetup -y
       - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss'
       - uses: actions/upload-artifact@v4
